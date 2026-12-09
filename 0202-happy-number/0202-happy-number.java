@@ -1,3 +1,4 @@
+import java.util.HashSet;
 class Solution {
     public boolean isHappy(int n) {
         HashSet<Integer> set = new HashSet<>();
@@ -8,17 +9,26 @@ class Solution {
             else{
                 set.add(n);
             }
-            int sum = 0;
-            while(n>0){
-            int rev = n % 10;
-            sum =  sum + (rev * rev);
-            n/=10;
-            
-            }
-            n = sum;
         
-
+    
+        int m = 0;
+        int s = 0;
+        while(n>0){
+        s = n % 10;
+        m =  m + s*s;
+        n = n/10;
         }
-        return true;
+        n = m;
     }
+    return true;
+     
+    
+    
+     
+    
+  }
+ 
+  
+  
+
 }
